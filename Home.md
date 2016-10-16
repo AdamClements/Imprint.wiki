@@ -1,84 +1,15 @@
-Welcome to the Imprint wiki!
+# Getting started
+You should create a commander following the prompts on screen, and choosing a green tile in which to place your commander when prompted. Your commander is your only point of influence on the game and is your only (direct) method of creating units and broadcasting messages. When it's destroyed, you're out of the game.
 
-Imprint is a stack based language, instructions operate on the stack and add/remove one or more items from the stack.
+# Creating units
+Hit the `+` Symbol in the toolbar. This will show the program editor pane and a number of toggles for whether your created unit will have wheels, a radio, a proximity scanner, etc. It will also show green squares around your commander - clicking one of these will build the unit you have designed in that location.
 
-Each stack item (and program memory item) may represent either an integer (signed) a vector or a colour between 0x000000 and 0xffffff (RGB) 
+* [[Programming Language | Programming]]
+* [[Bot Examples | Examples]]
 
-Lines can be labelled with `label-name:` and referenced with `label-name`. At compile time, the memory address
+If your program successfully compiles, your unit will appear. If there was a compile error in your program, that error will be displayed above the editor pane.
 
-# Compiler macros
-`LET foo initial-value` will allocate program memory and leave foo usable as the address pointing to that memory so that you can use it with PushFrom/PopTo etc. (or Jump if you're getting advanced...)
+# Debugging
+If your newly created unit sets on fire, that means it has stopped running, probably due to a runtime error, select it to view the debug pane which will show you the compiled program and any errors as well as the current state of the stack. There is currently no way to tweak a unit which is currently crashed, so you'll need to live with it and fix the error in the next unit you create.
 
-`LET foo[n] initial-value1 initial-value2 ... initial-value-n` as above but allocates n pieces of contiguous data, foo points to the first of them. `IMPORTANT NOTE - due to a bug in the compiler you can currently only use one of these per program...`
-
-`CONST FOO value` declares a compile time constant that you can use anywhere in the program you would use a normal datum
-
-# Basic instructions
-
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-|NoOp| | | Does nothing - padding|
-|Push| | datum | Pushes one piece of data onto the stack, e.g. `Push 10`, `Push 0xff55ff` or `Push (10,-10)`|
-|Pop | datum | | Removes one item from the top of the stack|
-|PushFrom| address | memory contents | Pops a single memory address, and pushes the contents of that memory address onto the stack|
-|PopTo| address, datum |  | Pops a memory address from the stack and then pops the next item from the stack into that location in memory|
-|PeekTo| address | | As above but doesn't remove the item from the stack|
-|Clone|datum | datum, datum | Peeks the top item in the stack and pushes another copy onto the top of the stack|
-|Swap| a, b | b, a| Swaps the top two items on the stack|
-
-# Jump commands
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-|Jump| address | | Specifies the next instruction to be executed (usually referenced by way of a `label:`)|
-|JumpNe| address, a, b | | Jumps to address if a is not equal to b|
-|JumpEq| address, a, b | | Jumps to address if a is equal to b|
-|JumpLt| address, a, b | | Jumps to address if a is less than b|
-|JumpGt| address, a, b | | Jumps to address if a is greater than b|
-|JumpZero| address, a | | Jumps to address if a is equal to zero |
-
-# Logic commands
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-|Or | a, b | result | Performs a bitwise or operation |
-|And| a, b | result | Performs a bitwise and operation |
-
-# Integer Arithmetic
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-| Add | a, b | result | a + b = result |
-| Sub | a, b | result | a - b = result |
-| Random | max-range | result | Generates a random integer between 0 (inclusive) and max-range (exclusive) |
-
-# Vector Arithmetic
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-|VecAdd | v1, v2 | result | v1 + v2 = result |
-|VecSub | v1, v2 | result | v1 - v2 = result |
-|VecComp| x, y | v | Composes an x and y component integer into the vector (x, y) |
-|VecDecomp| v | x, y | Decomposes a vector (x, y) into its constituent integers x and y|
-
-# Bot based instructions
-
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-|GetId | | int | Gives the running bot's id|
-|GetPos | | vec | Gives the running bot's position |
-|GetColour | | colour | Gives the running bot's colour |
-|SetColour | colour | | Sets the running bot's colour |
-
-# Has Wheels
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-|MoveTo | vec | | If the given location vector is passable, path finds to that location and begins moving towards it |
-
-# Has Guns
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-|ShootAt | vec | | Shoots at the given vector position if it is within range of guns (guns require ten ticks cooldown before subsequent firings so this command may not be executed immediately) |
-
-# Has Radio
-| Instruction | Pops | Pushes        | Description           |
-| ----------- |------| --------------| ----------------------|
-|MessageSetChannel| int | | Just call this and set to 12 if you want to use messaging. Will be more useful later |
-|MessageRead | addr, length | success | Reads the next message in the buffer if it exists. If there are no messages in the buffer success=0, if there is a message success=1. Will read length pieces of data into program memory starting at addr. Beware the complete lack of overflow protection... |
-|MessageSend | addr, length | | Reads the program memory ranging from addr for length pieces of data, will broadcast that as a message on the channel currently set by MessageSetChannel |
+You can debug a non-crashed bot by selecting it and hitting the pause button in the toolbar. This will give you the same info as the crashed bot, except you have the option of hitting step through or play to allow the bot to continue. You can also insert a `BreakPoint` instruction, which will halt execution at that point in the program as if you'd hit pause.
