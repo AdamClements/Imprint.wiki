@@ -6,36 +6,70 @@ Each stack item (and program memory item) may represent either an integer (signe
 
 Lines can be labelled with `label-name:` and referenced with `label-name`. At compile time, the memory address
 
+# Compiler macros
+`LET foo initial-value` will allocate program memory and leave foo usable as the address pointing to that memory so that you can use it with PushFrom/PopTo etc. (or Jump if you're getting advanced...)
+
+`LET foo[n] initial-value1 initial-value2 ... initial-value-n` as above but allocates n pieces of contiguous data, foo points to the first of them. `IMPORTANT NOTE - due to a bug in the compiler you can currently only use one of these per program...`
+
+`CONST FOO value` declares a compile time constant that you can use anywhere in the program you would use a normal datum
+
 # Basic instructions
-* *NoOp* Does nothing - padding
-* *Push* Pushes one piece of data onto the stack, e.g. `Push 10`, `Push 0xff55ff` or `Push (10,-10)`
-* *Pop* Removes one item from the top of the stack
-* *PushFrom* Pops a single memory address, and pushes the contents of that memory address onto the stack
-* *PopTo* Pops a memory address from the stack and then pops the next item from the stack into that location in memory
-* *PeekTo* As above but doesn't remove the item from the stack
-* *Clone* Peeks the top item in the stack and pushes another copy onto the top of the stack
-* *Swap* Swaps the top two items on the stack
+
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|NoOp| | | Does nothing - padding|
+|Push| | datum | Pushes one piece of data onto the stack, e.g. `Push 10`, `Push 0xff55ff` or `Push (10,-10)`|
+|Pop | datum | | Removes one item from the top of the stack|
+|PushFrom| address | memory contents | Pops a single memory address, and pushes the contents of that memory address onto the stack|
+|PopTo| address, datum |  | Pops a memory address from the stack and then pops the next item from the stack into that location in memory|
+|PeekTo| address | | As above but doesn't remove the item from the stack|
+|Clone|datum | datum, datum | Peeks the top item in the stack and pushes another copy onto the top of the stack|
+|Swap| a, b | b, a| Swaps the top two items on the stack|
 
 # Jump commands
-Jump
-JumpNe
-JumpEq
-JumpLt
-JumpGt
-JumpZero
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|Jump| address | | Specifies the next instruction to be executed (usually referenced by way of a `label:`)|
+|JumpNe| address, a, b | | Jumps to address if a is not equal to b|
+|JumpEq| address, a, b | | Jumps to address if a is equal to b|
+|JumpLt| address, a, b | | Jumps to address if a is less than b|
+|JumpGt| address, a, b | | Jumps to address if a is greater than b|
+|JumpZero| address, a | | Jumps to address if a is equal to zero |
 
-Or
-And
+# Logic commands
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|Or | a, b | result | Performs a bitwise or operation |
+|And| a, b | result | Performs a bitwise and operation |
 
-Add 
-Sub
-Random
+# Integer Arithmetic
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+| Add | a, b | result | a + b = result |
+| Sub | a, b | result | a - b = result |
+| Random | max-range | result | Generates a random integer between 0 (inclusive) and max-range (exclusive) |
 
-VecAdd
-VecSub
-VecComp
-VecDecomp
+# Vector Arithmetic
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|VecAdd | v1, v2 | result | v1 + v2 = result |
+|VecSub | v1, v2 | result | v1 - v2 = result |
+|VecComp| x, y | v | Composes an x and y component integer into the vector (x, y) |
+|VecDecomp| v | x, y | Decomposes a vector (x, y) into its constituent integers x and y|
 
-GetPos
+# Bot based instructions
+
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|GetId | | int | Gives the running bot's id|
+|GetPos | | vec | Gives the running bot's position |
+|GetColour | | colour | Gives the running bot's colour |
+|SetColour | colour | | Sets the running bot's colour |
+
 MoveTo
+
 ShootAt
+
+MessageSetChannel
+MessageRead
+MessageSend
