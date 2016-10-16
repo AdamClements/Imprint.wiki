@@ -66,10 +66,19 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 |GetColour | | colour | Gives the running bot's colour |
 |SetColour | colour | | Sets the running bot's colour |
 
-MoveTo
+# Has Wheels
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|MoveTo | vec | | If the given location vector is passable, path finds to that location and begins moving towards it |
 
-ShootAt
+# Has Guns
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|ShootAt | vec | | Shoots at the given vector position if it is within range of guns (guns require ten ticks cooldown before subsequent firings so this command may not be executed immediately) |
 
-MessageSetChannel
-MessageRead
-MessageSend
+# Has Radio
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|MessageSetChannel| int | | Just call this and set to 12 if you want to use messaging. Will be more useful later |
+|MessageRead | addr, length | success | Reads the next message in the buffer if it exists. If there are no messages in the buffer success=0, if there is a message success=1. Will read length pieces of data into program memory starting at addr. Beware the complete lack of overflow protection... |
+|MessageSend | addr, length | | Reads the program memory ranging from addr for length pieces of data, will broadcast that as a message on the channel currently set by MessageSetChannel |
