@@ -7,7 +7,7 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 # Compiler macros
 `LET foo initial-value` will allocate program memory and leave foo usable as the address pointing to that memory so that you can use it with PushFrom/PopTo etc. (or Jump if you're getting advanced...)
 
-`LET foo[n] initial-value1 initial-value2 ... initial-value-n` as above but allocates n pieces of contiguous data, foo points to the first of them. `IMPORTANT NOTE - due to a bug in the compiler, subsequent references will not take account of the extra space these arrays take up! So you can only really use one of these, and it must be the last declared LET until this bug is fixed`
+`LET foo[n] initial-value1 initial-value2 ... initial-value-n` as above but allocates n pieces of contiguous data, foo points to the first of them. 
 
 `CONST FOO value` declares a compile time constant that you can use anywhere in the program you would use a normal datum
 
