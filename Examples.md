@@ -78,30 +78,28 @@ Jump change-direction
 ```
 LET msgbuffer[3] 0 0 0
 
+CONST OFFSET_ID     0
+CONST OFFSET_MAGIC  1
+CONST OFFSET_TARGET 2
+
 # Listen for messages on channel 12
 MessageSetChannel 12
 
 ## Messaging loop, check for new orders
 start:
-  MessageRead msgbuffer 3
-  JumpZero start
+MessageRead msgbuffer 3
+JumpZero start
 
-  PushFrom msgbuffer # Item 0 match my id?
-  GetId
-  Sub
+PushFrom msgbuffer[OFFSET_ID]
+GetId
+JumpNe start
 
-  Add msgbuffer 1
-  PushFrom   # Item 1 match secret number?
-  Sub 432    # Secret number
+PushFrom  msgbuffer[OFFSET_MAGIC]
+Push 432 # Magic password number
+JumpNe start
 
-  Or     # If both of the above are true, this should be 0
-  JumpZero move
-  Jump start
-
-  move:
-  Add msgbuffer 2
-  PushFrom
-  MoveTo
-  Jump start
-
+move:
+PushFrom msgbuffer[OFFSET_TARGET]
+MoveTo
+Jump start
 ```
