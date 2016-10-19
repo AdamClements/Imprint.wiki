@@ -2,7 +2,7 @@ Imprint is a stack based language, instructions operate on the stack and add/rem
 
 Each stack item (and program memory item) may represent either an integer (signed) a vector or a colour between 0x000000 and 0xffffff (RGB) 
 
-Lines can be labelled with `label-name:` and referenced with `label-name`. At compile time, the memory address
+Lines can be labelled with `label-name:` and referenced with `label-name`. At compile time, the memory address will be calculated and substituted in everywhere `label-name` is used. This means you can read and write the program instructions as it is running if you so desire by using a label as a pointer.
 
 # Compiler macros
 `LET foo initial-value` will allocate program memory and leave foo usable as the address pointing to that memory so that you can use it with PushFrom/PopTo etc. (or Jump if you're getting advanced...)
