@@ -76,11 +76,10 @@ Jump change-direction
 
 
 ```
-LET msgbuffer[3] 0 0 0
-
-CONST OFFSET_ID     0
-CONST OFFSET_MAGIC  1
-CONST OFFSET_TARGET 2
+# Say our ID is 41 and we want to move to (5,5), we would expect a message in the form:
+# 41 432 (5,5) and the following chunk of memory will store incoming messages while we
+# check for that format 
+LET msgbuffer[3]
 
 # Listen for messages on channel 12
 MessageSetChannel 12
@@ -90,16 +89,16 @@ start:
 MessageRead msgbuffer 3
 JumpZero start
 
-PushFrom msgbuffer[OFFSET_ID]
+PushFrom msgbuffer[0]
 GetId
 JumpNe start
 
-PushFrom  msgbuffer[OFFSET_MAGIC]
+PushFrom  msgbuffer[1]
 Push 432 # Magic password number
 JumpNe start
 
 move:
-PushFrom msgbuffer[OFFSET_TARGET]
+PushFrom msgbuffer[2]
 MoveTo
 Jump start
 ```
