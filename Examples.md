@@ -76,8 +76,12 @@ Jump change-direction
 
 
 ```
-# Say our ID is 41 and we want to move to (5,5), we would expect a message in the form:
-# 41 432 (5,5) and the following chunk of memory will store incoming messages while we
+CONST PASSWORD 432
+
+# Say our ID is 41 and we want to move to (5,5), we would expect a message
+# in the form:
+#    41 432 (5,5) 
+# and the following chunk of memory will store incoming messages while we
 # check for that format 
 LET msgbuffer[3]
 
@@ -94,7 +98,7 @@ GetId
 JumpNe start
 
 PushFrom  msgbuffer[1]
-Push 432 # Magic password number
+Push PASSWORD
 JumpNe start
 
 move:
