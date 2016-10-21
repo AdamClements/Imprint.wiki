@@ -45,6 +45,10 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 | ----------- |------| --------------| ----------------------|
 | Add | a, b | result | a + b = result |
 | Sub | a, b | result | a - b = result |
+| Inc | a | result | result = a + 1 |
+| Dec | a | result | result = a - 1 |
+| Max | a, b | result | Takes the top two integers from the stack and puts back the bigger of the two |
+| Min | a, b | result | Takes the top two integers from the stack and puts back the smaller of the two |
 | Random | max-range | result | Generates a random integer between 0 (inclusive) and max-range (exclusive) |
 
 # Vector Arithmetic
@@ -52,6 +56,7 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 | ----------- |------| --------------| ----------------------|
 |VecAdd | v1, v2 | result | v1 + v2 = result |
 |VecSub | v1, v2 | result | v1 - v2 = result |
+|VecLength | v | result | Length of the vector rounded down to the nearest integer |
 |VecComp| x, y | v | Composes an x and y component integer into the vector (x, y) |
 |VecDecomp| v | x, y | Decomposes a vector (x, y) into its constituent integers x and y|
 
@@ -80,3 +85,13 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 |MessageSetChannel| int | | Just call this and set to 12 if you want to use messaging. Will be more useful later |
 |MessageRead | addr, length | success | Reads the next message in the buffer if it exists. If there are no messages in the buffer success=0, if there is a message success=1. Will read length pieces of data into program memory starting at addr. Beware the complete lack of overflow protection... |
 |MessageSend | addr, length | | Reads the program memory ranging from addr for length pieces of data, will broadcast that as a message on the channel currently set by MessageSetChannel |
+
+# Has Scanner
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+| ScannerSweep | address, n | observed | Writes the ids of the nearest n units in order of proximity to the given address and subsequent addresses, pushes on to the stack the number of units in range (which may be bigger than n) |
+| ScannerLock | bot-id | | Locks on to the given bot id allowing you to sense its position, colour etc using the Scan* commands below |
+| ScannerLockNearest |  | | Locks on to the nearest bot without requiring a separate ScannerSweep ScannerLock combination, allowing you to sense its position, colour etc using the Scan* commands below |
+| ScanColour | | colour | Gets the colour of the currently locked-on-to bot |
+| ScanPosition | | vec | Gets the position of the currently locked-on-to bot |
+| ScanVisible | | bool | Returns 1 if the locked on bot is still in sensor range, 0 otherwise |
