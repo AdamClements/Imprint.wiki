@@ -19,7 +19,7 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 |Push| | datum | Pushes one piece of data onto the stack, e.g. `Push 10`, `Push 0xff55ff` or `Push (10,-10)`|
 |Pop | datum | | Removes one item from the top of the stack|
 |PushFrom| address | memory contents | Pops a single memory address, and pushes the contents of that memory address onto the stack|
-|PopTo| address, datum |  | Pops a memory address from the stack and then pops the next item from the stack into that location in memory|
+|PopTo| datum, address |  | Pops a memory address from the stack and then pops the next item from the stack into that location in memory|
 |PeekTo| address | | As above but doesn't remove the item from the stack|
 |Clone|datum | datum, datum | Peeks the top item in the stack and pushes another copy onto the top of the stack|
 |Swap| a, b | b, a| Swaps the top two items on the stack|
@@ -28,23 +28,30 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 | Instruction | Pops | Pushes        | Description           |
 | ----------- |------| --------------| ----------------------|
 |Jump| address | | Specifies the next instruction to be executed (usually referenced by way of a `label:`)|
-|JumpNe| address, a, b | | Jumps to address if a is not equal to b|
-|JumpEq| address, a, b | | Jumps to address if a is equal to b|
-|JumpLt| address, a, b | | Jumps to address if a is less than b|
-|JumpGt| address, a, b | | Jumps to address if a is greater than b|
-|JumpZero| address, a | | Jumps to address if a is equal to zero |
+|JumpNe| a, b, address | | Jumps to address if a is not equal to b|
+|JumpEq| a, b, address | | Jumps to address if a is equal to b|
+|JumpLt| a, b, address | | Jumps to address if a is less than b|
+|JumpGt| a, b, address | | Jumps to address if a is greater than b|
+|JumpZero| a, address | | Jumps to address if a is equal to zero |
+|JumpPos| a, address | | Jumps to address if a is positive |
+|JumpNeg| a, address | | Jumps to address if a is negative |
 
 # Logic commands
 | Instruction | Pops | Pushes        | Description           |
 | ----------- |------| --------------| ----------------------|
 |Or | a, b | result | Performs a bitwise or operation |
+|Xor| a, b | result | Performs a bitwise xor operation |
 |And| a, b | result | Performs a bitwise and operation |
+|Not| a | result | Performs a bitwise not operation |
 
 # Integer Arithmetic
 | Instruction | Pops | Pushes        | Description           |
 | ----------- |------| --------------| ----------------------|
 | Add | a, b | result | a + b = result |
 | Sub | a, b | result | a - b = result |
+| Div | a, b | result | a / b = result |
+| Mult | a, b | result | a * b = result |
+| Mod  | a, b | result | a mod b = result |
 | Inc | a | result | result = a + 1 |
 | Dec | a | result | result = a - 1 |
 | Max | a, b | result | Takes the top two integers from the stack and puts back the bigger of the two |
