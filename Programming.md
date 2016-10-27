@@ -23,6 +23,7 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 |PeekTo| address | | As above but doesn't remove the item from the stack|
 |Clone|datum | datum, datum | Peeks the top item in the stack and pushes another copy onto the top of the stack|
 |Swap| a, b | b, a| Swaps the top two items on the stack|
+|BreakPoint| | | Stops execution and brings up the debugger having executed the line before breakpoint and ready to execute the line after on continuing|
 
 # Jump commands
 | Instruction | Pops | Pushes        | Description           |
