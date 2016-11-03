@@ -103,3 +103,10 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 | ScanColour | | colour | Gets the colour of the currently locked-on-to bot |
 | ScanPosition | | vec | Gets the position of the currently locked-on-to bot |
 | ScanVisible | | bool | Returns 1 if the locked on bot is still in sensor range, 0 otherwise |
+
+# Has a factory module
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|FactoryOrderParts | address, n | | Read part numbers from a memory segment. See [Parts](Parts) for details |
+|FactoryFlashFirmware | address, n | | Flash the given chunk of memory to the RAM of the bot in production. Don't forget that you'll need a CPU containing module to be able to do this |
+|FactoryBuild | position | | Produce the unit specified by the other two commands. Note that you can only build within a limited range of yourself and this coordinate is absolute | 
