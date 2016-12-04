@@ -106,3 +106,23 @@ PushFrom msgbuffer[2]
 MoveTo
 Jump start
 ```
+
+A self-building wall
+```
+CONST DIRECTION (0,-1)
+LET parts[2] 8086 8110
+
+program:
+
+FactoryOrderParts parts 2
+FactoryFlashFirmware program 23
+GetPos
+VecAdd DIRECTION
+FactoryBuild
+
+SetColour 0xff0000
+
+start:
+# Do other things
+Jump start
+```
