@@ -110,3 +110,10 @@ Lines can be labelled with `label-name:` and referenced with `label-name`. At co
 |FactoryOrderParts | address, n | | Read part numbers from a memory segment. See [Parts](Parts) for details |
 |FactoryFlashFirmware | address, n | | Flash the given chunk of memory to the RAM of the bot in production. Don't forget that you'll need a CPU containing module to be able to do this |
 |FactoryBuild | position | | Produce the unit specified by the other two commands. Note that you can only build within a limited range of yourself and this coordinate is absolute | 
+
+# Has resource storage capacity
+| Instruction | Pops | Pushes        | Description           |
+| ----------- |------| --------------| ----------------------|
+|ResourceTransfer | vec | | Transfer one resource to the given relative coordinate (which must be in an adjacent tile) |
+|ResourceFull |  | bool | Pushes a 1 or a 0 on to the stack to indicate whether the unit's resource storage is full to capacity |
+|ResourceEmpty | | bool | Pushes a 1 or a 0 on to the stack to indicate whether the unit's resource storage is empty | 
