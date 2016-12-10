@@ -26,3 +26,6 @@ To make things a little easier, the message box also has a few substitutions whi
 * `RGPS` will do the same for a right mouse click
 
 When you do any of the above clicks in such a way that what is currently is the message box makes a valid message (for example you left click a point on the map (8,90) when you have `123 LGPS` in the message box), then it will immediately send that message without you having to click send manually (in this case it would send `123 (8,90)`. Any other time you want to send a message, just hit the send button. Obviously if the message requires an LID and there is nothing selected, the send button will display "More input required..."
+
+# Resources
+Your commander will start off with some starter resources, but you will need to collect more from the crystal like formations scattered around the map. You collect them by having a unit with some resource capacity in one of the adjacent tiles to the resource. This will increase your resource by one arbitrary unit per second up to the unit's capacity.
